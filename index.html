@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archam.uz — mijoz yo'li xaritasi (CJM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Unbounded:wght@700&display=block" rel="stylesheet">
+<style>
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Inter, "Segoe UI", system-ui, sans-serif; color: #1E1E1E; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 4600px; height: 2800px; overflow: hidden; background: #F5F5F5;
+  background-image: radial-gradient(#D4D4D4 1.3px, transparent 1.3px); background-size: 24px 24px; break-after: page; page-break-after: always; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+
+/* Sarlavha */
+.hdr { position: absolute; left: 80px; top: 64px; right: 80px; display: flex; justify-content: space-between; align-items: flex-start; }
+.hdr .kick { font-size: 22px; font-weight: 700; letter-spacing: .12em; color: #7A7A7A; text-transform: uppercase; }
+.hdr h1 { margin: 14px 0 0; font-size: 72px; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+.hdr .sub { margin-top: 14px; font-size: 26px; color: #5C5C5C; max-width: 2600px; line-height: 1.4; }
+.hdr .pno { font-size: 26px; font-weight: 700; color: #7A7A7A; background: #fff; border: 1px solid #E3E3E3; border-radius: 999px; padding: 12px 26px; white-space: nowrap; }
+.lane-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; padding: 10px 22px; border-radius: 999px; color: #fff; margin-top: 18px; }
+
+/* Bo'lim (Figma section) */
+.section { position: absolute; border-radius: 28px; border: 2px solid; }
+.section > .stitle { position: absolute; left: 24px; top: -22px; font-size: 22px; font-weight: 700; padding: 8px 18px; border-radius: 10px; color: #fff; white-space: nowrap; }
+
+/* Kadr */
+.node { position: absolute; }
+.fname { height: 40px; display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; color: #3A3A3A; white-space: nowrap; }
+.fname b { display: inline-grid; place-items: center; min-width: 34px; height: 28px; padding: 0 8px; border-radius: 8px; background: #1E1E1E; color: #fff; font-size: 15px; }
+.fname .sid { font-weight: 500; color: #9A9A9A; font-size: 15px; }
+.phone { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.08); background: #0b1430; }
+.phone img { display: block; }
+.hot { position: absolute; border: 2.5px solid #0D99FF; background: rgba(13,153,255,.14); border-radius: 10px; }
+
+.card { margin-top: 16px; background: #fff; border: 1px solid #E4E4E4; border-radius: 16px; padding: 16px 16px 14px; font-size: 15.5px; line-height: 1.45; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.card .k { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px; }
+.card p { margin: 0 0 10px; color: #2B2B2B; }
+.btns { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.btns li { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; font-size: 14.5px; }
+.btns .b { background: #EEF6FF; color: #0A63B8; border: 1px solid #CFE6FF; border-radius: 7px; padding: 1px 8px; font-weight: 600; }
+.btns .arr { color: #0D99FF; font-weight: 800; }
+.btns .t { color: #3A3A3A; font-weight: 600; }
+.metric { margin-top: 8px; background: #EAF7EE; color: #17643A; border-radius: 10px; padding: 9px 11px; font-size: 14.5px; font-weight: 600; }
+.metric small { display: block; font-weight: 500; color: #3F7D57; font-size: 12.5px; margin-top: 2px; }
+.risk { margin-top: 8px; background: #FDEEEE; border-left: 4px solid #E5484D; border-radius: 8px; padding: 9px 11px; font-size: 14.5px; color: #7A1F22; }
+.risk b { color: #C62A2F; }
+.gap { margin-top: 8px; background: #F2F2F2; border-left: 4px solid #9A9A9A; border-radius: 8px; padding: 9px 11px; font-size: 14px; color: #555; }
+
+/* Bot xabari */
+.tg { border-radius: 22px; overflow: hidden; background: #DCE7D3; box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.06); padding: 0 0 14px; }
+.tg .top { display: flex; align-items: center; gap: 10px; background: #fff; padding: 12px 14px; border-bottom: 1px solid #E6E6E6; }
+.tg .av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#1f9d5c,#3ccf7e); display: grid; place-items: center; font-size: 20px; }
+.tg .nm { font-size: 15px; font-weight: 700; } .tg .nm small { display: block; font-size: 12px; color: #8A8A8A; font-weight: 500; }
+.tg .bub { margin: 14px 12px 6px; background: #fff; border-radius: 16px 16px 16px 4px; padding: 11px 13px; font-size: 13.5px; line-height: 1.42; white-space: pre-wrap; color: #111; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+.tg .photo { margin: 14px 12px 0; height: 120px; border-radius: 14px 14px 0 0; background: repeating-linear-gradient(45deg,#ECECEC 0 10px,#F6F6F6 10px 20px); display: grid; place-items: center; color: #777; font-size: 14px; font-weight: 600; }
+.tg .photo + .bub { margin-top: 0; border-radius: 0 0 16px 4px; }
+.tg .kb { margin: 0 12px; display: flex; flex-direction: column; gap: 5px; }
+.tg .kb .r { display: flex; gap: 5px; }
+.tg .kb span { flex: 1; text-align: center; background: rgba(48,74,52,.42); color: #fff; border-radius: 10px; padding: 8px 6px; font-size: 13px; font-weight: 600; }
+.tg .when { margin: 10px 14px 0; font-size: 12.5px; color: #3F5A3A; font-weight: 600; }
+
+/* Tashqi ilova / manba */
+.ext { border: 2px dashed #9AA8B8; border-radius: 22px; background: #fff; padding: 18px; }
+.ext .ico { font-size: 40px; line-height: 1; }
+.ext h4 { margin: 10px 0 8px; font-size: 20px; }
+.ext p { margin: 0 0 8px; font-size: 15px; line-height: 1.45; color: #3A3A3A; }
+.ext ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: #3A3A3A; }
+
+/* Rejadagi ekran */
+.plan { border-radius: 22px; overflow: hidden; position: relative; outline: 3px dashed #9CA3AF; outline-offset: 6px;
+  background: radial-gradient(120% 60% at 50% 0%, #15224a, #070b1d 70%); color: #fff; font-family: Manrope, Inter, sans-serif; opacity: .78; }
+.plan .badge { position: absolute; top: 14px; right: 14px; background: #9CA3AF; color: #fff; font: 800 13px Inter, sans-serif; letter-spacing: .1em; padding: 6px 12px; border-radius: 999px; }
+.plan .in { position: absolute; inset: 0; padding: 70px 22px 26px; display: flex; flex-direction: column; gap: 14px; }
+.plan .eb { color: #f2c14e; font-weight: 800; font-size: 13px; letter-spacing: .14em; }
+.plan h3 { margin: 0; font-family: Unbounded, Manrope, sans-serif; font-size: 22px; line-height: 1.2; }
+.plan .opt { border: 1.5px solid #2b3a6b; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+.plan .opt.on { border-color: #f2c14e; background: rgba(242,193,78,.1); }
+.plan .big { font-family: Unbounded, Manrope, sans-serif; color: #f2c14e; font-size: 44px; line-height: 1; margin-top: 30px; }
+.plan .txt { font-size: 16px; font-weight: 700; line-height: 1.4; color: #dfe5ff; }
+.plan .cta { margin-top: auto; background: #f2c14e; color: #1b1300; border-radius: 14px; text-align: center; padding: 14px; font-weight: 800; font-size: 16px; }
+
+/* Boshqa sahifaga o'tish */
+.goto { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; color: #fff; font-size: 18px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+
+/* Strelkalar */
+svg.wires { position: absolute; left: 0; top: 0; width: 4600px; height: 2800px; overflow: visible; z-index: 5; pointer-events: none; }
+.lbl { position: absolute; z-index: 6; transform: translate(-50%, -50%); background: #fff; color: #0A63B8; border: 2px solid #0D99FF; border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 700; max-width: 150px; text-align: center; line-height: 1.25; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.lbl.plan { color: #6B7280; border-color: #9CA3AF; border-style: dashed; }
+.lbl.ext { border-style: dashed; }
+
+/* 1-sahifa */
+.mini { position: absolute; width: 170px; }
+.mini .ml { font-size: 15px; font-weight: 700; line-height: 1.25; height: 40px; display: flex; align-items: flex-end; margin-bottom: 8px; color: #2B2B2B; }
+.mini .mt { width: 170px; height: 262px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.07); background: #0b1430; position: relative; }
+.mini .mt img { width: 170px; display: block; }
+.mini .mt.icon { display: grid; place-items: center; text-align: center; font-size: 15px; font-weight: 700; color: #3A3A3A; background: #fff; padding: 12px; }
+.mini .mt.icon i { display: block; font-style: normal; font-size: 46px; margin-bottom: 10px; }
+.mini .mt.tgm { background: #DCE7D3; }
+.mini .mt.pl { outline: 3px dashed #9CA3AF; outline-offset: 4px; opacity: .8; }
+.mini .mt.dash { border: 2px dashed #9AA8B8; box-shadow: none; }
+.panel { position: absolute; background: #fff; border: 1px solid #E3E3E3; border-radius: 24px; padding: 30px 34px; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+.panel h3 { margin: 0 0 18px; font-size: 30px; }
+.lg { display: grid; grid-template-columns: 170px 1fr; gap: 18px 22px; align-items: center; font-size: 19px; color: #333; }
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 26px; }
+.kpi { background: #F7F7F7; border-radius: 16px; padding: 18px 20px; }
+.kpi b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+.kpi span { font-size: 17px; color: #555; line-height: 1.35; display: block; margin-top: 4px; }
+.kpi small { font-size: 14px; color: #8A8A8A; }
+.chart h4 { margin: 0 0 4px; font-size: 21px; }
+.chart .note { font-size: 15px; color: #7A7A7A; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; margin: 9px 0; font-size: 17px; }
+.bar .lab { color: #333; font-weight: 600; text-align: right; }
+.bar .tr { position: relative; height: 30px; }
+.bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: #3E7BD6; }
+.bar .val { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 700; color: #1E1E1E; white-space: nowrap; font-size: 16px; }
+.facts { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 18px; line-height: 1.4; color: #333; }
+.facts li { padding-left: 26px; position: relative; }
+.facts li::before { content: "•"; position: absolute; left: 6px; color: #3E7BD6; font-weight: 800; }
+.unk { margin-top: 20px; background: #F2F2F2; border-left: 5px solid #9A9A9A; border-radius: 10px; padding: 14px 18px; font-size: 17px; color: #444; line-height: 1.45; }
+
+/* 6-sahifa */
+.issue { position: absolute; width: 1420px; height: 740px; background: #fff; border: 1px solid #E3E3E3; border-radius: 26px; padding: 30px 34px; box-shadow: 0 4px 14px rgba(0,0,0,.05); display: flex; flex-direction: column; }
+.issue .ih { display: flex; gap: 18px; align-items: flex-start; }
+.issue .no { flex: none; width: 58px; height: 58px; border-radius: 16px; background: #E5484D; color: #fff; font-size: 30px; font-weight: 800; display: grid; place-items: center; }
+.issue .no.mid { background: #F08C2E; } .issue .no.low { background: #8A8A8A; }
+.issue h3 { margin: 4px 0 0; font-size: 40px; line-height: 1.2; }
+.issue .where { margin-top: 8px; font-size: 20px; color: #6B6B6B; }
+.issue .imp { margin-left: auto; flex: none; font-size: 18px; font-weight: 700; padding: 7px 14px; border-radius: 999px; background: #FDEEEE; color: #C62A2F; }
+.issue .imp.mid { background: #FFF1E2; color: #B45F06; } .issue .imp.low { background: #F0F0F0; color: #666; }
+.issue .body { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 22px; flex: 1; }
+.issue .k { font-size: 16px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 8px; }
+.issue .ev { background: #EAF7EE; border-radius: 14px; padding: 20px 22px; font-size: 26px; line-height: 1.45; color: #17643A; }
+.issue .ev.none { background: #F2F2F2; color: #555; }
+.issue ul { margin: 0; padding-left: 28px; font-size: 26px; line-height: 1.5; color: #2B2B2B; }
+.issue ul li { margin-bottom: 12px; }
+.thumbs { display: flex; gap: 10px; margin-top: 14px; }
+.thumbs img { width: 140px; height: 228px; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+.foot { position: absolute; left: 80px; right: 80px; bottom: 40px; font-size: 17px; color: #8A8A8A; line-height: 1.5; }
+
+/* KO'RUVCHI: Figma kabi — tepada sahifalar va kattalashtirish, ostida suriladigan tuval */
+:root{color-scheme:light dark;--bar:light-dark(#ffffff,#1c1c1c);--ink:light-dark(#1e1e1e,#f1f1f1);--mut:light-dark(#6b6b6b,#a8a8a8);--line:light-dark(#e2e2e2,#333);--vp:light-dark(#e7e7e7,#262626);--btn:light-dark(#f2f2f2,#2c2c2c);--acc:#0D99FF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{height:100%;overflow:hidden;background:var(--vp)}
+.bar{position:fixed;inset:0 0 auto 0;height:58px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--bar);color:var(--ink);border-bottom:1px solid var(--line);z-index:20;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.bar .brand{flex:none;font-weight:800;font-size:15px;white-space:nowrap}
+.bar .brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+#tabs{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;padding:4px 0}
+#tabs::-webkit-scrollbar{display:none}
+.bar button{font:600 14px Inter,"Segoe UI",sans-serif;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:10px;height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.bar button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tabs button[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+#tabs button b{opacity:.7;margin-right:6px}
+.zoom{flex:none;display:flex;gap:4px;align-items:center}
+.zoom button{min-width:44px}
+#zVal{min-width:66px;font-variant-numeric:tabular-nums}
+#vp{position:fixed;top:58px;left:0;right:0;bottom:0;overflow:auto;cursor:grab;touch-action:none;overscroll-behavior:contain}
+#vp.drag{cursor:grabbing}
+#stage{padding:28px;width:max-content}
+#stage .page{box-shadow:0 2px 16px rgba(0,0,0,.18);border-radius:6px}
+.tip{position:fixed;left:14px;bottom:14px;z-index:20;max-width:min(560px,calc(100vw - 28px));background:var(--bar);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:500 13.5px/1.45 Inter,"Segoe UI",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.15);transition:opacity .4s}
+.tip.off{opacity:0;pointer-events:none}
+.load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut);font:600 16px Inter,sans-serif;z-index:15;background:var(--vp)}
+@media(max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:8px;gap:6px}.bar .brand{flex:1}.bar .brand small{display:none}#tabs{order:3;flex:1 0 100%}.zoom button{min-width:40px;padding:0 10px}#zVal{min-width:56px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">Archam.uz · CJM<small>Mijoz yo'li xaritasi</small></div>
+  <nav id="tabs" aria-label="Sahifalar"></nav>
+  <div class="zoom"><button id="zOut" type="button" aria-label="Kichraytirish">−</button><button id="zVal" type="button" title="100% ga qaytarish">100%</button><button id="zIn" type="button" aria-label="Kattalashtirish">+</button><button id="zFit" type="button">Sig'dirish</button></div>
+</header>
+<div id="vp"><div id="stage"><div id="root"></div></div></div>
+<div class="load" id="load">Chizma yuklanmoqda…</div>
+<p class="tip" id="tip">Kattalashtirish: <b>Ctrl + g'ildirak</b>, ikki barmoq yoki <b>ikki marta bosish</b>. Surish: sichqoncha yoki barmoq bilan torting. Sahifalar: tepadagi tugmalar yoki ← →.</p>
+<script src="data.js"></script>
+<script>
+"use strict";
+const W = 290, STEP = 430, X0 = 90, Y0 = 380, TOTAL_PAGES = 7;
+const C = { owner: "#7C3AED", friend: "#16A34A", prem: "#D97706", back: "#475569", plan: "#9CA3AF", blue: "#0D99FF" };
+const tint = { owner: "#F3EEFF", friend: "#EAF7EE", prem: "#FFF5E6", back: "#EEF1F5", plan: "#F1F1F1" };
+const col = i => X0 + i * STEP;
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const H = key => Math.round(W * DIMS[key].h / DIMS[key].w);
+const SHOT = k => "shots/" + k + ".webp";
+const TID = window.TREE_ID || "madina";
+
+// ---------- Bot xabarlari (matnlar server.js dan, ismlar soxta) ----------
+const BOT = {
+  welcome: { text: "Assalomu alaykum! 🎄\n\nBu yerda o'z Yangi yil archangizni yaratasiz:\n• ismingizni yozib, fason tanlaysiz\n• o'zingiz haqingizda 12 ta savol tuzasiz\n• havolani istoriyaga qo'yasiz\n\nDo'stlaringiz javob berib archangizga osiladi. Kim sizni yaxshiroq bilsa, o'sha tepada turadi. Tilaklar esa 31-dekabr soat 00:00 da ochiladi.\n\nPastdagi tugmani bosing 👇", kb: [["🎄 Archamni yaratish"], ["🔎 Mening archamni topish"]], when: "/start — birinchi marta" },
+  ready: { text: "🎄 Madinaning archasi tayyor!\n\nHavolangiz:\narcham-production.up.railway.app/a/" + TID + "\n\nUni istoriyaga qo'ying: do'stlaringiz savollarga javob berib archangizga osiladi. Archangizni istalgan payt «Archani ko'rish» tugmasi yoki /archam orqali ko'rasiz.", kb: [["🎄 Archani ko'rish"]], when: "Archa yaratilishi bilan, 1 marta" },
+  mine: { text: "🎄 Madinaning archasi · №13\n\nOsilganlar: 15 / 40\nYopiq tilaklar: 10 ta (31-dekabr soat 00:00 da ochiladi)\n\nHavolangiz:\narcham-production.up.railway.app/a/" + TID + "", kb: [["🎄 Mening archam"], ["➕ Yangi archa yaratish"]], when: "/start yoki /archam — archasi bor odam" },
+  star: { text: "⭐ Madinaning archasidagi yulduzingizni Sevinch olib qo'ydi!\n\nQaytarib olish uchun do'stlaringizga ulashing: siz orqali kirgan har bir do'st sizga +1 ball beradi.", kb: [["⭐ Yulduzni qaytarib olish"]], when: "Do'stga: yulduz qo'ldan ketganda (6 soatda ko'pi bilan 1 marta)" },
+  boost: { text: "🎄 Madina, archangizni keyingi bosqichga o'tkazing!\n\nInstagram'da @archam.uz sahifamizga obuna bo'ling — archangizga darhol yangi bezak qo'shiladi ✨ Do'stlar to'planishini kutish shart emas.", kb: [["📷 Instagram'da obuna bo'lish"], ["✅ Obuna bo'ldim — bezakni yoqish"], ["🎄 Archamni ko'rish"]], when: "Bir martalik tarqatma (3-dekabr): 4 254 kishiga" },
+  linked: { text: "✅ Ulandi! Siz Madinaning archasida «Sevinch» bo'lib turibsiz.\n\nYulduzga chiqsangiz-u, kimdir uni olib qo'ysa, shu yerga xabar keladi 🔔\n\nO'zingiz ham archa yaratib, do'stlaringiz sizni qanchalik bilishini tekshiring!", kb: [["🎄 Archani ko'rish"], ["🎄 O'z archamni yaratish"]], when: "Do'st «Telegram'ni ulash» ni bosganda" },
+  admin: { photo: "🧾 Chek rasmi", text: "💳 Yangi to'lov cheki\n\n🎄 Fason: Pushti archa\n💰 Narx: 97 000 so'm\n📱 Telegram: Madina (ID)\n🕒 5-dekabr, 14:20\n\nFason darhol ochildi. Chek noto'g'ri bo'lsa «❌ Bekor qilish»ni bosing.", kb: [["✅ Tasdiqlash", "❌ Bekor qilish"]], when: "Faqat adminga" },
+  reject: { text: "❌ «Pushti archa» uchun yuborgan chekingiz tasdiqlanmadi, fason yopildi.\n\nTo'lov qilgan bo'lsangiz, chekni qaytadan yuboring. Bepul archalar ham bor 🎄", kb: [], when: "Admin ❌ bosganda (✅ da xabar yuborilmaydi)" }
+};
+
+// ---------- Sahifalar ----------
+const PAGES = [];
+
+// 2-sahifa: Archa egasi — kirishdan archa tayyor bo'lguncha
+PAGES.push({ id: "p2", kick: "1-yo'l · Archa egasi", title: "Kirishdan «Archangiz tayyor» gacha", lane: "owner",
+  sub: "Odam Instagram yoki reklamadan botga keladi, Mini App'da archa yaratadi. Ko'k strelka — shu tugma bosilganda ochiladigan ekran. Kulrang — rejadagi yangi ekranlar.",
+  nodes: [
+    { id: "src", type: "ext", x: col(0), y: Y0 + 40, h: 560, icon: "📲", title: "Kirish manbalari",
+      html: "<ul><li><b>Instagram @archam.uz</b>: post, Reels, istoriya, bio havola</li><li><b>Meta reklama</b> → t.me/Archa_uzb_bot?start=reklama</li><li><b>Do'stining archasidan</b> «Sen ham yarat» (2-yo'l) → ?start=yarat</li></ul><p style='margin-top:12px'>Hammasi Telegram'ni ochadi → «Boshlash» (/start).</p>",
+      metrics: [["Reklama: 51 ming ko'rgan → 2 470 botga o'tgan (4,8%)", "3-dekabr, Ads Manager (eslatmadan)"]] },
+    { id: "bot", type: "bot", x: col(1), y: Y0, num: "01", title: "Bot · /start", msg: "welcome",
+      does: "Loyiha nima ekanini tushuntiradi va Mini App'ni ochadi.",
+      btns: [["🎄 Archamni yaratish", "Bosh sahifa"], ["🔎 Mening archamni topish", "Mening archam"]],
+      metrics: [["Bot ochganlarning ~82% archa yaratgan", "3-dekabr 17:10: 13 834 bot foydalanuvchi → 11 301 archa egasi"]],
+      risks: ["«Archamni yaratish» to'g'ridan-to'g'ri ism ekraniga emas, bosh sahifaga ochiladi — yana bir bosish kerak."] },
+    { id: "lang", type: "plan", variant: "lang", x: col(2), y: Y0 + 620, num: "R1", title: "Til tanlash",
+      does: "Rejada (alohida sessiyada tayyorlanmoqda): O'zbek tili / Русский → «Davom etish».",
+      risks: ["Har yangi ekran — yana bir bosish. Faqat birinchi kirishda chiqqani ma'qul."] },
+    { id: "count", type: "plan", variant: "count", x: col(3), y: Y0 + 620, num: "R2", title: "«N kishi yaratdi»",
+      does: "Rejada: katta sariq raqam — «shuncha odam o'z archasini yaratdi, sen ham qo'shil». Ijtimoiy isbot." },
+    { id: "home", type: "screen", img: "o-home", x: col(4), y: Y0, num: "02", title: "Bosh sahifa", sid: "s-home",
+      does: "Loyihani tushuntiradi, namuna archani ko'rsatadi.",
+      btns: [["Archa yaratish", "Ism"], ["🏆 Reyting", "Top 100 (3-sahifa)"]],
+      risks: ["Bot xabaridagi tushuntirish takrorlanadi — bu qadam ortiqcha."] },
+    { id: "name", type: "screen", img: "o-name", x: col(5), y: Y0, num: "03", title: "Ism", sid: "s-name",
+      does: "Archa ustidagi ism. Telegram'dagi ism o'zi yozilgan bo'ladi.",
+      btns: [["Davom etish", "Fason"]] },
+    { id: "style", type: "screen", img: "o-style", x: col(6), y: Y0, num: "04", title: "Fason tanlash", sid: "s-style",
+      does: "9 ta dizayn: tepada 3 ta premium, pastda 4 ta bepul + 2 ta premium 3D. Har birida «N kishi tanladi»; eng ko'p tanlangani o'zi belgilanadi.",
+      btns: [["Shu fasonni tanlayman", "12 ta savol"], ["Premium fason", "To'lov (6-sahifa)"]],
+      metrics: [["Tanlovlar: Chiroqlar 52%, Haqiqiy 31%, Bayroq 11,5%, Multfilm 4,5%, premium 0,6%", "5-dekabr, jonli server"]],
+      risks: ["Ekran uzun (≈1,7 ekran). Pullik fasonlar eng tepada, bepullari pastda."] },
+    { id: "qs", type: "screen", img: "o-qs", x: col(7), y: Y0, num: "05", title: "12 ta savol", sid: "s-qs",
+      does: "Tayyor savollar. Har birida to'g'ri javobni belgilash shart; matnni o'zgartirish yoki «Boshqa savol» mumkin.",
+      btns: [["To'g'ri", "javobni belgilaydi"], ["Keyingi ×11", "keyingi savol"], ["Archani yaratish", "Archangiz tayyor"]],
+      risks: ["Eng uzun qadam: kamida 24 marta bosish (12 × belgilash + 12 × keyingi).", "Chiqib ketsa, hammasi o'chadi — javoblar saqlanmaydi."],
+      gaps: ["Bu qadamda nechta odam chiqib ketishi o'lchanmaydi."] },
+    { id: "done", type: "screen", img: "o-done", x: col(8), y: Y0, num: "06", title: "Archangiz tayyor", sid: "s-done",
+      does: "Havola, istoriya uchun rasm namunasi va Instagram obuna bonusi.",
+      btns: [["Nusxalash", "havola nusxalanadi"], ["Obuna bo'lish va yoqish", "Instagram"], ["Archamni ko'rish", "Mening archam"]],
+      metrics: [["Archalarning 41,6% iga hech kim osilmagan", "3-dekabr 21:35 zaxirasi, 20 027 archa"]],
+      risks: ["Bu ekranda «Instagramga istoriya qo'yish» tugmasi yo'q: rasmni skrinshot qilib, havolani qo'lda qo'shish kerak."] },
+    { id: "tree", type: "screen", img: "o-tree", x: col(9), y: Y0, num: "07", title: "Mening archam", sid: "s-tree (egasi)",
+      does: "Archa, osilganlar, yulduz, bezaklar bosqichi, yopiq tilaklar, kim qancha topdi.",
+      btns: [["📤 Instagramga istoriya", "Istoriya (3-sahifa)"], ["🏆 Reytingda N-o'rindasiz", "Top 100"], ["📷 Obuna bo'lish", "bezak yonadi"], ["Havolani ulashish", "Archangiz tayyor"]],
+      metrics: [["O'rtacha 2,67 do'st; 21,5% archada 5+ do'st", "3-dekabr zaxirasi"], ["Birinchi do'st yaratilgandan ~7 daqiqada keladi", "mediana"]],
+      risks: ["Sahifa juda uzun (≈2,2 ekran); ulashish tugmasi 3 joyda takrorlanadi."] },
+    { id: "g-prem", type: "goto", below: "style", color: C.prem, text: "↪ 3-yo'l: Premium to'lov · 6-sahifa" },
+    { id: "g-next", type: "goto", x: col(9) + W + 90, y: Y0 + 700, color: C.owner, text: "↪ Davomi · 3-sahifa" }
+  ],
+  edges: [
+    { from: "src", to: "bot", label: "t.me havola", style: "ext" },
+    { from: "bot", hot: "b0", to: "home", label: "hozir: to'g'ridan-to'g'ri", toY: 80, lt: 0.55 },
+    { from: "bot", hot: "b0", to: "lang", label: "rejada", style: "plan" },
+    { from: "lang", hot: "cta", to: "count", label: "Davom etish", style: "plan" },
+    { from: "count", hot: "cta", to: "home", label: "Davom etish", style: "plan", toY: 640 },
+    { from: "home", hot: "#goCreate", to: "name", label: "Archa yaratish" },
+    { from: "name", hot: "#nmNext", to: "style", label: "Davom etish" },
+    { from: "style", hot: "#styNext", to: "qs", label: "Shu fasonni tanlayman" },
+    { from: "style", fromSide: "nodeBottom", to: "g-prem", toSide: "top", label: "premium fason tanlansa", style: "ext" },
+    { from: "qs", hot: "#qsNext", to: "done", label: "×12 → Archani yaratish" },
+    { from: "done", hot: "#doneTree", to: "tree", label: "Archamni ko'rish" },
+    { from: "tree", hot: "#trStory", to: "g-next", label: "istoriya, reyting…", style: "ext" }
+  ] });
+
+// 3-sahifa: archa tayyor bo'lgandan keyin + 31-dekabr
+PAGES.push({ id: "p3", kick: "1-yo'l davomi · Archa egasi", title: "Archa tayyor bo'lgandan keyin", lane: "owner",
+  sub: "Egasi havolani istoriya orqali tarqatadi, reytingni ko'radi. 31-dekabr soat 00:00 dan keyin yopiq tilaklar ochiladi.",
+  sections: [ { x: col(5) - 10, y: Y0 - 50, w: 2 * STEP + 120, h: 1230, color: "back", title: "31-dekabr, soat 00:00 dan keyin" } ],
+  nodes: [
+    { id: "tree", type: "screen", img: "o-tree", x: col(0), y: Y0, num: "07", title: "Mening archam", sid: "s-tree",
+      does: "Batafsil — 2-sahifada. Bu yerdan keyingi yo'llar boshlanadi." },
+    { id: "story", type: "screen", img: "o-story", x: col(1), y: Y0, num: "08", title: "Istoriya rasmi", sid: "s-story",
+      does: "Real archa bilan 1080×1920 rasm tayyorlanadi, havola o'zi nusxalanadi. Telefon ruxsat bersa, ulashish oynasi darhol ochiladi; aks holda shu ekran.",
+      btns: [["⬇️ Rasmni saqlash", "galereya"], ["📷 Instagram'ni ochish", "Instagram"], ["🔗 Havolani nusxalash", ""]],
+      risks: ["3 ta qo'lda qadam: rasmni saqlash → Instagram'da istoriya → «Havola» stikeriga havolani qo'yish."],
+      gaps: ["Istoriya qo'yilgan-qo'yilmagani o'lchanmaydi."] },
+    { id: "igs", type: "ext", x: col(2), y: Y0 + 40, h: 360, icon: "📸", title: "Instagram istoriya",
+      html: "<p>Egasi rasmni istoriyaga qo'yadi va «Havola» stikeriga archa havolasini joylaydi.</p><p>Do'stlari istoriyani ko'radi → 2-yo'l.</p>" },
+    { id: "g-friend", type: "goto", x: col(2), y: Y0 + 520, color: C.friend, text: "↪ 2-yo'l: Do'st · 5-sahifa" },
+    { id: "top", type: "screen", img: "o-top", x: col(3), y: Y0, num: "09", title: "Reyting · Top 100", sid: "s-top",
+      does: "Eng ko'p do'st yig'gan 100 ta archa va «Sizning archangiz: N-o'rin».",
+      btns: [["Ko'rish", "boshqa odamning archasi"]],
+      metrics: [["Top 100 ga kirish uchun hozir 47+ do'st kerak; 1-o'rinda 518", "5-dekabr, jonli server"]] },
+    { id: "g-other", type: "goto", x: col(4) + 10, y: Y0 + 330, color: C.friend, text: "↪ Boshqa archa: do'st sifatida · 5-sahifa" },
+    { id: "nytree", type: "screen", img: "o-tree-ny", x: col(5) + 40, y: Y0, num: "10", title: "Tilaklar ochildi", sid: "s-tree",
+      does: "Yangi yil kechasi qulf ochiladi: «N ta tilak ochildi!»",
+      btns: [["Tilaklarni o'qish", "Tilaklar ro'yxati"]],
+      metrics: [["Do'stlarning 59,2% i tilak yozgan (31 665 ta)", "3-dekabr zaxirasi"]],
+      risks: ["31-dekabr kechasi egalarga «tilaklar ochildi» degan bot xabari yuborilmaydi — o'zi eslab kirishi kerak."] },
+    { id: "wishes", type: "screen", img: "o-wishes", x: col(6) + 60, y: Y0, num: "11", title: "Tilaklar ro'yxati", sid: "s-wishes",
+      does: "Har bir do'stning tilagi va ismi." }
+  ],
+  edges: [
+    { from: "tree", hot: "#trStory", to: "story", label: "📤 Instagramga istoriya" },
+    { from: "story", hot: "#stIg", to: "igs", label: "Instagram'ni ochish", style: "ext" },
+    { from: "igs", to: "g-friend", fromSide: "bottom", toSide: "top", label: "do'stlar ko'radi", style: "ext" },
+    { from: "tree", hot: "#trTop", to: "top", label: "🏆 Reyting", route: "over", y: 335, toX: 70 },
+    { from: "top", hot: ".top-row button", to: "g-other", label: "Ko'rish" },
+    { from: "nytree", hot: "#wOpen", to: "wishes", label: "Tilaklarni o'qish" }
+  ] });
+
+// 4-sahifa: qaytib kelish
+PAGES.push({ id: "p4", kick: "4-yo'l · Qaytib kelish", title: "Egasi archasiga qanday qaytadi", lane: "back",
+  sub: "Bot xabarlaridagi tugmalar to'g'ridan-to'g'ri «Mening archam» ni ochadi. Chat menyusidagi «Archa» tugmasi esa bosh sahifani ochadi.",
+  nodes: [
+    { id: "m-ready", type: "bot", x: col(0), y: Y0, msg: "ready", num: "B1", title: "«Archangiz tayyor»", compact: true },
+    { id: "m-mine", type: "bot", x: col(0), below: "m-ready", gap: 70, msg: "mine", num: "B2", title: "/start — archasi bor", compact: true },
+    { id: "m-boost", type: "bot", x: col(0), below: "m-mine", gap: 70, msg: "boost", num: "B3", title: "Obuna taklifi (tarqatma)", compact: true },
+    { id: "m-star", type: "bot", x: col(0), below: "m-boost", gap: 70, msg: "star", num: "B4", title: "Yulduz olib qo'yildi", compact: true },
+    { id: "tree", type: "screen", img: "o-tree", x: col(1) + 140, y: Y0, num: "07", title: "Mening archam", sid: "s-tree",
+      does: "Bot tugmalari shu sahifani to'g'ridan-to'g'ri ochadi (bosh sahifasiz)." },
+    { id: "g-star", type: "goto", x: col(1) + 140, below: "tree", gap: 160, color: C.friend, text: "↪ 2-yo'l: do'st sifatida archaga · 5-sahifa" },
+    { id: "menu", type: "ext", x: col(3) + 120, y: Y0 + 40, h: 250, icon: "☰", title: "Chat menyusi: «Archa» tugmasi",
+      html: "<p>Telegram'da yozish maydoni yonidagi «Archa» tugmasi Mini App'ning bosh sahifasini ochadi.</p>" },
+    { id: "home2", type: "screen", img: "o-home-return", x: col(3) + 120, below: "menu", gap: 120, num: "12", title: "Bosh sahifa (qaytgan)", sid: "s-home",
+      does: "Birinchi tugma — «Mening archam · N kishi osildi».",
+      btns: [["🎄 Mening archam", "Mening archam"], ["➕ Yangi archa yaratish", "Ism (2-sahifa)"]] },
+    { id: "noNotify", type: "ext", x: col(4) + 220, y: Y0 + 40, h: 330, icon: "🔕", title: "Hozir yuborilmaydigan xabarlar",
+      html: "<ul><li>Yangi do'st osilganda egasiga xabar</li><li>Do'st kelmasa, eslatma</li><li>31-dekabr 00:00 da «tilaklar ochildi»</li></ul><p style='margin-top:10px;color:#C62A2F;font-weight:600'>Egasini qaytarish uchun sabab kam.</p>" },
+    { id: "nums", type: "ext", x: col(4) + 220, below: "noNotify", gap: 60, h: 0, icon: "📊", title: "Qaytish raqamlari",
+      html: "",
+      metrics: [["Obuna taklifi 4 254 kishiga yuborildi; 263 kishi (6%) botni bloklagan", "3-dekabr tarqatmasi"], ["8 969 archada (44,8%) «obuna bo'ldim» bilan bezak yoqilgan — tasdiqlanmaydi, haqiqiy obunadan ko'p", "3-dekabr zaxirasi"], ["Do'stlarning atigi 2,3% i Telegram'ga ulangan — qolganlariga yulduz xabari bormaydi", "3-dekabr zaxirasi"]] }
+  ],
+  edges: [
+    { from: "m-ready", hot: "b0", to: "tree", toY: 140, label: "Archani ko'rish" },
+    { from: "m-mine", hot: "b0", to: "tree", toY: 460, label: "Mening archam" },
+    { from: "m-boost", hot: "b2", to: "tree", toY: 780, label: "Archamni ko'rish" },
+    { from: "m-star", hot: "b0", to: "g-star", label: "Yulduzni qaytarib olish" },
+    { from: "menu", to: "home2", fromSide: "bottom", toSide: "top", label: "«Archa»", style: "ext" },
+    { from: "home2", hot: "#goMine", fromSide: "left", to: "tree", toSide: "right", toY: 420, label: "Mening archam" }
+  ] });
+
+// 5-sahifa: Do'st
+PAGES.push({ id: "p4", kick: "2-yo'l · Do'st", title: "Havoladan archaga osilguncha va o'z archasini yaratish", lane: "friend",
+  sub: "Do'st Instagram istoriyadagi havolani bosadi — sahifa brauzerda ochiladi (Telegram'siz). Savollarga javob beradi, ismini yozadi, tilak qoldiradi va natijani ko'radi.",
+  nodes: [
+    { id: "ig", type: "story", img: "ig-story", x: col(0), y: Y0, num: "01", title: "Instagram istoriya",
+      does: "Do'st archa egasining istoriyasini ko'radi va «Havola» stikerini bosadi.",
+      metrics: [["Do'stlar qayerdan ochgan: boshqa brauzer 62%, Instagram 37%, Telegram 0,3%", "3-dekabr zaxirasi, 51 201 do'st"]],
+      risks: ["Havolani istoriyaga qo'yish egasi uchun qo'lda (3-sahifa) — ko'p istoriyalar havolasiz qolishi mumkin."] },
+    { id: "quiz", type: "screen", img: "f-quiz", x: col(1), y: Y0, num: "02", title: "Savol 1 / 12", sid: "s-quiz",
+      does: "Havola darhol savolga ochiladi: ism so'ralmaydi, ro'yxatdan o'tish yo'q.",
+      btns: [["javob varianti", "to'g'ri/xato darhol ko'rinadi"]],
+      metrics: [["O'rtacha 6,7 / 12 to'g'ri; 12/12 topganlar 6,8%", "3-dekabr zaxirasi"]] },
+    { id: "ans", type: "screen", img: "f-quiz-answer", x: col(2), y: Y0, num: "03", title: "Javob belgisi", sid: "s-quiz",
+      does: "Yashil — to'g'ri, qizil — xato. 0,65 soniyadan keyin keyingi savol o'zi ochiladi. 12 marta takrorlanadi." },
+    { id: "join", type: "screen", img: "f-join", x: col(3), y: Y0, num: "04", title: "Ism (natijadan oldin)", sid: "s-join",
+      does: "«Natija tayyor! Ismingizni yozing». Instagram nik — ixtiyoriy, hech kimga ko'rsatilmaydi.",
+      btns: [["Archaga osilish ✨", "Tilak"]],
+      metrics: [["25,5% do'st Instagram nikini yozgan", "3-dekabr zaxirasi"]],
+      risks: ["Ixtiyoriy ikkinchi maydon — ortiqcha o'ylash."] },
+    { id: "wish", type: "screen", img: "f-wish", x: col(4), y: Y0, num: "05", title: "Yopiq tilak", sid: "s-wish",
+      does: "Egasiga Yangi yil tilagi (160 belgigacha). 31-dekabr 00:00 gacha hech kim ko'rmaydi.",
+      btns: [["Tilakni yopib yuborish", "Natija"], ["O'tkazib yuborish", "Natija"]],
+      metrics: [["59,2% tilak yozgan", "3-dekabr zaxirasi"]],
+      gaps: ["Natija (ball) tilakdan keyin ochiladi. Bu yerda chiqib ketganlar soni o'lchanmaydi."] },
+    { id: "res", type: "screen", img: "f-result", x: col(5), y: Y0, num: "06", title: "Natija", sid: "s-result",
+      does: "Ball, archadagi o'rin va yulduzga chiqish uchun yana qancha ball kerakligi.",
+      btns: [["🎄 Sen ham o'z archangni yarat!", "Telegram bot"], ["📷 Instagram obuna", "Instagram"], ["Archada o'zimni ko'rish", "Archa"], ["Teparoqqa chiqish uchun ulashing", "Ulashish"], ["🔔 Telegram'da xabar olish", "bot"]],
+      risks: ["5 ta tugma — tanlov ko'p, asosiy maqsad aniq emas."] },
+    { id: "ftree", type: "screen", img: "f-tree", x: col(6), y: Y0, num: "07", title: "Archada o'zini ko'radi", sid: "s-tree (do'st)",
+      does: "Do'st o'z sharini halqa bilan ko'radi. Pastda doim «Sen ham o'z archangni yarat!» tugmasi turadi.",
+      btns: [["Sen ham o'z archangni yarat!", "Telegram bot"], ["Teparoqqa chiqish uchun ulashing", "Ulashish"], ["Telegram'ni ulash", "bot"]] },
+    { id: "share", type: "screen", img: "f-share", x: col(7), y: Y0, num: "08", title: "Ulashish havolasi", sid: "s-share",
+      does: "Shaxsiy havola (?d=…): u orqali kirgan har bir do'st +1 ball beradi.",
+      btns: [["Nusxalash", "havola"]],
+      metrics: [["Atigi 432 do'st (0,8%) kimnidir olib kelgan; jami 888 kishi (1,7%)", "3-dekabr zaxirasi"]],
+      risks: ["Ulashishga sabab zaif — yulduz uchun raqobat faqat matnda aytiladi."] },
+    { id: "tgx", type: "ext", x: col(8) + 30, y: Y0 + 40, h: 520, icon: "✈️", title: "Telegram ilovasi ochiladi",
+      html: "<p><b>?start=yarat</b> — «Sen ham yarat!»: brauzer → Telegram → «Boshlash» → bosh sahifa → «Archa yaratish» — <b>kamida 4 qadam</b>.</p><p><b>?start=f_…</b> — «🔔 Telegram'da xabar olish» (Natija yoki Archa ekranidan): do'st Telegram'ga ulanadi.</p>",
+      metrics: [["Telegram'ga ulangan do'stlarning (2,3%) 79% ida o'z archasi bor", "3-dekabr zaxirasi"]],
+      gaps: ["Brauzerdagi do'stlarning nechtasi o'z archasini yaratgani o'lchanmaydi."] },
+    { id: "g-bot", type: "goto", x: col(9) + 120, y: Y0 + 160, color: C.owner, text: "↪ 1-yo'l: Bot /start · 2-sahifa" },
+    { id: "igf", type: "ext", x: col(5), below: "res", gap: 90, h: 240, icon: "📷", title: "Instagram @archam.uz",
+      html: "<p>Sahifa ochiladi, do'st obuna bo'ladi (yoki yo'q). Ilovaga qaytish yo'q.</p>" },
+    { id: "m-linked", type: "bot", x: col(8) + 30, below: "tgx", gap: 130, msg: "linked", num: "B", title: "Telegram ulangach", compact: true }
+  ],
+  edges: [
+    { from: "ig", hot: "link", to: "quiz", label: "«Havola» stikeri", style: "ext" },
+    { from: "quiz", hot: "#qzOpts", to: "ans", label: "javobni bosadi" },
+    { from: "ans", to: "join", label: "12-savoldan keyin", style: "ext" },
+    { from: "join", hot: "#jnGo", to: "wish", label: "Archaga osilish ✨" },
+    { from: "wish", hot: "#wsGo", to: "res", label: "yuborish / o'tkazish" },
+    { from: "res", hot: "#rsTree", to: "ftree", label: "Archada o'zimni ko'rish" },
+    { from: "res", hot: "#rsOwn2", to: "tgx", label: "🎄 Sen ham o'z archangni yarat!", route: "over", y: 335, toX: 90 },
+    { from: "res", hot: "#rsIg", fromSide: "left", to: "igf", toY: 60, label: "Instagram obuna", style: "ext" },
+    { from: "ftree", hot: "#trCta", to: "share", label: "Ulashing" },
+    { from: "tgx", to: "g-bot", label: "?start=yarat", style: "ext", toY: 24 },
+    { from: "tgx", to: "m-linked", fromSide: "bottom", toSide: "top", label: "?start=f_… → ulandi", style: "ext" }
+  ] });
+
+// 5-sahifa: Premium
+PAGES.push({ id: "p5", kick: "3-yo'l · Premium fason", title: "Karta orqali to'lov va chekni tekshirish", lane: "prem",
+  sub: "Premium fason tanlansa, karta raqami ko'rsatiladi. Odam bank ilovasida pul o'tkazadi, chekni yuklaydi — fason darhol ochiladi, admin keyin tekshiradi.",
+  nodes: [
+    { id: "pst", type: "screen", img: "p-style-prem", x: col(0), y: Y0, num: "01", title: "Premium fason tanlandi", sid: "s-style",
+      does: "Premium bosilganda katta jonli ko'rinish va narx tugmasi chiqadi; ostida «Bepul archa» muqobili.",
+      btns: [["💳 97 000 so'm — sotib olish", "To'lov"], ["🎄 Bepul archa", "bepul fasonlar"]],
+      metrics: [["Narxlar: Pushti 97 000; Qizil, Oltin 47 000; Jonli chiroqlar, Mushakbozlik 27 000 so'm", "jonli sozlamalar"]] },
+    { id: "pay", type: "screen", img: "p-pay", x: col(1) + 40, y: Y0, num: "02", title: "To'lov sahifasi", sid: "s-pay",
+      does: "Karta raqami (rasmda soxta), nusxalash, chek rasmini yuklash.",
+      btns: [["Nusxalash", "karta raqami"], ["📎 Chek rasmini tanlang", "galereya"], ["Chekni yuborish", "fason darhol ochiladi"], ["🎄 Bepul archa", "bepul fasonlar"]],
+      risks: ["Ilovadan chiqib bank ilovasida o'tkazma qilish, chekni skrinshot qilish va qaytib yuklash kerak — kamida 5 qadam."] },
+    { id: "bank", type: "ext", x: col(2) + 80, y: Y0 + 40, h: 330, icon: "🏦", title: "Bank ilovasi (Click, Payme…)",
+      html: "<p>Karta raqamini qo'yib pul o'tkazadi → chekni skrinshot qiladi → Telegram'ga qaytib, «📎 Chek rasmini tanlang» ni bosadi.</p>" },
+    { id: "adm", type: "bot", x: col(2) + 80, y: 1880, msg: "admin", num: "B1", title: "Adminga chek keladi",
+      does: "Chek yuborilishi bilan fason ochiladi; admin keyin ✅ yoki ❌ bosadi." },
+    { id: "open", type: "screen", img: "p-style-open", x: col(3) + 160, y: Y0, num: "03", title: "Fason ochildi ✓", sid: "s-style",
+      does: "«✓ Ochiq» belgisi. «Shu fasonni tanlayman» → 12 ta savol (1-yo'l).",
+      btns: [["Shu fasonni tanlayman", "12 ta savol"]],
+      metrics: [["Premium archalar: 331 ta (jami archalarning 0,56%)", "5-dekabr, jonli server"]] },
+    { id: "g-qs", type: "goto", x: col(4) + 200, y: Y0 + 1120, color: C.owner, text: "↪ 1-yo'l: 12 ta savol · 2-sahifa" },
+    { id: "rej", type: "bot", x: col(3) + 160, y: 1880, msg: "reject", num: "B2", title: "❌ bosilsa — foydalanuvchiga",
+      does: "Fason yopiladi, shu fasondagi archalar bepul «Haqiqiy archa» ga o'tadi." }
+  ],
+  edges: [
+    { from: "pst", hot: "#styNext", to: "pay", label: "💳 sotib olish" },
+    { from: "pay", hot: "#payCopy", to: "bank", label: "raqam nusxalandi", style: "ext" },
+    { from: "pay", hot: "#paySend", to: "adm", toSide: "top", label: "chek adminga boradi", style: "ext" },
+    { from: "pay", hot: "#paySend", to: "open", label: "Chekni yuborish → darhol ochiladi", toY: 420 },
+    { from: "adm", hot: "b1", to: "rej", toY: 300, label: "❌ Bekor qilish", style: "ext" },
+    { from: "open", hot: "#styNext", to: "g-qs", label: "Shu fasonni tanlayman" }
+  ] });
+
+// ---------- Chizish ----------
+const root = document.getElementById("root");
+function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function header(pg, kick, title, sub, n, lane) {
+  const d = h("div", "hdr");
+  d.innerHTML = `<div><div class="kick">Archam.uz · mijoz yo'li xaritasi (CJM)</div><h1>${esc(title)}</h1>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}${lane ? `<span class="lane-tag" style="background:${C[lane]}">${esc(kick)}</span>` : ""}</div><div class="pno">${n} / ${TOTAL_PAGES}</div>`;
+  pg.append(d);
+}
+function cardHTML(n) {
+  let s = "";
+  if (n.does) s += `<span class="k">Vazifasi</span><p>${esc(n.does)}</p>`;
+  if (n.btns && n.btns.length) s += `<span class="k">Tugmalar → qayerga</span><ul class="btns">${n.btns.map(([b, t]) => `<li><span class="b">${esc(b)}</span>${t ? `<span class="arr">→</span><span class="t">${esc(t)}</span>` : ""}</li>`).join("")}</ul>`;
+  (n.metrics || []).forEach(([m, src]) => s += `<div class="metric">📊 ${esc(m)}${src ? `<small>${esc(src)}</small>` : ""}</div>`);
+  (n.risks || []).forEach(r => s += `<div class="risk"><b>⚠ To'siq:</b> ${esc(r)}</div>`);
+  (n.gaps || []).forEach(r => s += `<div class="gap">❔ ${esc(r)}</div>`);
+  return s ? `<div class="card">${s}</div>` : "";
+}
+function botHTML(key) {
+  const m = BOT[key];
+  return `<div class="tg"><div class="top"><div class="av">🎄</div><div class="nm">Mening Archam🎄<small>bot · @Archa_uzb_bot</small></div></div>${m.photo ? `<div class="photo">${esc(m.photo)}</div>` : ""}<div class="bub">${esc(m.text)}</div><div class="kb">${m.kb.map((r, ri) => `<div class="r">${r.map((b, bi) => `<span data-hot="b${ri === 0 ? bi : ri}">${esc(b)}</span>`).join("")}</div>`).join("")}</div><div class="when">🕒 ${esc(m.when)}</div></div>`;
+}
+function planHTML(v) {
+  if (v === "lang") return `<div class="plan" style="width:${W}px;height:${Math.round(W * 844 / 390)}px"><span class="badge">REJADA</span><div class="in"><div class="eb">ARCHAM.UZ</div><h3>Tilni tanlang<br>Выберите язык</h3><div class="opt on">🇺🇿 O'zbek tili</div><div class="opt">🇷🇺 Русский</div><div class="cta" data-hot="cta">Davom etish</div></div></div>`;
+  return `<div class="plan" style="width:${W}px;height:${Math.round(W * 844 / 390)}px"><span class="badge">REJADA</span><div class="in"><div class="big">58 818</div><div class="txt">kishi o'z archasini yaratdi.<br>Sen ham shu insonlar orasiga qo'shil!</div><div class="cta" data-hot="cta">Davom etish</div></div></div>`;
+}
+function renderNode(pg, n) {
+  const d = h("div", "node"); d.dataset.id = n.id; d.style.left = (n.x || 0) + "px"; d.style.top = (n.y || 0) + "px";
+  if (n.type === "goto") { d.className = "goto"; d.style.background = n.color; d.textContent = n.text; pg.append(d); return d; }
+  d.style.width = W + "px";
+  const fname = n.title ? `<div class="fname">${n.num ? `<b>${esc(n.num)}</b>` : ""}${esc(n.title)}${n.sid ? ` <span class="sid">${esc(n.sid)}</span>` : ""}</div>` : "";
+  if (n.type === "screen") {
+    const hh = H(n.img);
+    d.innerHTML = fname + `<div class="phone box" style="width:${W}px;height:${hh}px"><img src="${SHOT(n.img)}" style="width:${W}px;height:${hh}px"></div>` + cardHTML(n);
+    const ph = d.querySelector(".phone"), R = RECTS[n.img], k = W / 390;
+    if (R) for (const [sel, r] of Object.entries(R.hot)) { if (!r) continue; const o = h("div", "hot"); o.dataset.hot = sel;
+      Object.assign(o.style, { left: (r.x * k - 2) + "px", top: (r.y * k - 2) + "px", width: (r.w * k + 4) + "px", height: (r.h * k + 4) + "px" }); ph.append(o); }
+  } else if (n.type === "story") {
+    const hh = Math.round(W * 1920 / 1080);
+    d.innerHTML = fname + `<div class="phone box" style="width:${W}px;height:${hh}px"><img src="${SHOT(n.img)}" style="width:${W}px;height:${hh}px"><div style="position:absolute;left:12px;right:12px;top:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.85)"></div></div>` + cardHTML(n);
+    const ph = d.querySelector(".phone"), k = W / 1080, o = h("div", "hot"); o.dataset.hot = "link";
+    Object.assign(o.style, { left: (110 * k - 3) + "px", top: (1673 * k - 3) + "px", width: (860 * k + 6) + "px", height: (96 * k + 6) + "px" }); ph.append(o);
+  } else if (n.type === "bot") {
+    d.style.width = (W + 30) + "px";
+    d.innerHTML = fname + `<div class="box">${botHTML(n.msg)}</div>` + (n.compact ? "" : cardHTML(n));
+    d.querySelectorAll("[data-hot]").forEach(e => e.classList.add("tgk"));
+  } else if (n.type === "plan") {
+    d.innerHTML = fname + `<div class="box">${planHTML(n.variant)}</div>` + cardHTML(n);
+  } else if (n.type === "ext") {
+    d.innerHTML = `<div class="ext box" style="min-height:${n.h || 0}px"><div class="ico">${n.icon}</div><h4>${esc(n.title)}</h4>${n.html}${(n.metrics || []).map(([m, s]) => `<div class="metric">📊 ${esc(m)}${s ? `<small>${esc(s)}</small>` : ""}</div>`).join("")}${(n.gaps || []).map(g => `<div class="gap">❔ ${esc(g)}</div>`).join("")}</div>`;
+  }
+  pg.append(d); return d;
+}
+function renderSection(pg, s) {
+  const d = h("div", "section"); Object.assign(d.style, { left: s.x + "px", top: s.y + "px", width: s.w + "px", height: s.h + "px", background: tint[s.color], borderColor: C[s.color] + "55" });
+  d.innerHTML = `<div class="stitle" style="background:${C[s.color]}">${esc(s.title)}</div>`; pg.append(d);
+}
+
+// Strelka: tugma (hotspot) dan keyingi kadr chetigacha, Figma prototip uslubida
+function wire(pg, svg, e) {
+  const P = pg.getBoundingClientRect(), rel = r => ({ l: r.left - P.left, t: r.top - P.top, r: r.right - P.left, b: r.bottom - P.top, w: r.width, h: r.height });
+  const A = pg.querySelector(`[data-id="${e.from}"]`), B = pg.querySelector(`[data-id="${e.to}"]`);
+  if (!A || !B) { console.warn("strelka topilmadi", e); return; }
+  let s;
+  if (e.hot) { const hs = [...A.querySelectorAll("[data-hot]")].find(x => x.dataset.hot === e.hot); if (!hs) { console.warn("tugma topilmadi", e); return; } s = rel(hs.getBoundingClientRect()); }
+  else s = rel((A.querySelector(".box") || A).getBoundingClientRect());
+  const tb = rel((B.querySelector(".box") || B).getBoundingClientRect());
+  let sx, sy, ex, ey, c1, c2;
+  if (e.fromSide === "nodeBottom") { const nb = rel(A.getBoundingClientRect()); sx = nb.l + nb.w / 2; sy = nb.b; }
+  else if (e.fromSide === "bottom") { sx = s.l + s.w / 2; sy = s.b; } else if (e.fromSide === "top") { sx = s.l + s.w / 2; sy = s.t; } else if (e.fromSide === "left") { sx = s.l; sy = s.t + s.h / 2; } else { sx = s.r; sy = s.t + s.h / 2; }
+  const side = e.toSide || "left";
+  if (side === "left") { ex = tb.l; ey = tb.t + (e.toY != null ? e.toY : Math.min(60, tb.h / 2)); }
+  else if (side === "top") { ex = tb.l + tb.w / 2; ey = tb.t; }
+  else if (side === "right") { ex = tb.r; ey = tb.t + (e.toY != null ? e.toY : 60); }
+  else { ex = tb.l + tb.w / 2; ey = tb.b; }
+  const dx = Math.max(90, Math.abs(ex - sx) * 0.45);
+  c1 = (e.fromSide === "bottom" || e.fromSide === "nodeBottom") ? [sx, sy + 160] : e.fromSide === "top" ? [sx, sy - 160] : e.fromSide === "left" ? [sx - dx, sy] : [sx + dx, sy + (e.bend || 0)];
+  if (side === "left") c2 = [ex - dx, ey + (e.bend || 0)];
+  else if (side === "top") c2 = [ex, ey - 180];
+  else if (side === "right") c2 = [ex + dx, ey];
+  else c2 = [ex, ey + 220];
+  const stroke = e.style === "plan" ? C.plan : C.blue, dash = e.style === "plan" ? "10 8" : e.style === "ext" ? "9 7" : "";
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  let dpath = `M${sx},${sy} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${ex},${ey}`, lpos = null;
+  if (e.route === "over") { const yL = e.y, x1 = sx + (e.g || 70), r = 22; ex = tb.l + (e.toX != null ? e.toX : tb.w / 2); ey = tb.t;
+    dpath = `M${sx},${sy} H${x1 - r} Q${x1},${sy} ${x1},${sy - r} V${yL + r} Q${x1},${yL} ${x1 + r},${yL} H${ex - r} Q${ex},${yL} ${ex},${yL + r} V${ey}`;
+    lpos = [(x1 + ex) / 2 + (e.lx || 0), yL]; }
+  p.setAttribute("d", dpath);
+  p.setAttribute("fill", "none"); p.setAttribute("stroke", stroke); p.setAttribute("stroke-width", "3"); if (dash) p.setAttribute("stroke-dasharray", dash);
+  p.setAttribute("marker-end", e.style === "plan" ? "url(#ahg)" : "url(#ah)"); svg.append(p);
+  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  dot.setAttribute("cx", sx); dot.setAttribute("cy", sy); dot.setAttribute("r", "6"); dot.setAttribute("fill", stroke); dot.setAttribute("stroke", "#fff"); dot.setAttribute("stroke-width", "2.5"); svg.append(dot);
+  if (e.label) { const t = e.lt != null ? e.lt : 0.5, u = 1 - t;
+    let lx = u*u*u*sx + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*ex, ly = u*u*u*sy + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*ey; if (lpos) [lx, ly] = lpos;
+    const L = h("div", "lbl" + (e.style === "plan" ? " plan" : e.style === "ext" ? " ext" : ""), esc(e.label)); L.style.left = lx + "px"; L.style.top = ly + "px"; pg.append(L); }
+}
+function svgLayer(pg) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "wires");
+  svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1 L11,6 L1,11 Z" fill="${C.blue}"/></marker><marker id="ahg" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1 L11,6 L1,11 Z" fill="${C.plan}"/></marker></defs>`;
+  pg.append(svg); return svg;
+}
+
+// ---------- 1-sahifa: umumiy xarita ----------
+function page1() {
+  const pg = h("div", "page"); root.append(pg);
+  header(pg, "", "Archam.uz — mijoz yo'li xaritasi (CJM)", "Telegram bot @Archa_uzb_bot va Mini App · hozir ishlab turgan versiya, 5-dekabr 2026 · ekranlar haqiqiy, ismlar soxta (mijozlar ma'lumoti ko'rsatilmagan)", 1);
+  const OV = { x: 80, y: 360, w: 3150, h: 2340 };
+  renderSection(pg, { x: OV.x, y: OV.y, w: OV.w, h: OV.h, color: "plan", title: "Umumiy xarita: 4 ta yo'l" });
+  const MX = 330, MS = 225, lanes = [
+    { key: "owner", y: 430, title: "1-yo'l\nArcha egasi", nodes: [
+      ["src", "Instagram / reklama", "icon", "📲"], ["bot", "Bot · /start", "tgm", "🤖"], ["lang", "Til tanlash", "pl", "🌐"], ["cnt", "«N kishi yaratdi»", "pl", "🔢"],
+      ["home", "Bosh sahifa", "o-home"], ["name", "Ism", "o-name"], ["style", "Fason", "o-style"], ["qs", "12 ta savol", "o-qs"], ["done", "Archangiz tayyor", "o-done"], ["tree", "Mening archam", "o-tree"], ["story", "Istoriya rasmi", "o-story"]] },
+    { key: "friend", y: 1010, title: "2-yo'l\nDo'st", nodes: [
+      ["ig", "Instagram istoriya", "ig-story"], ["quiz", "12 ta savol", "f-quiz"], ["join", "Ism", "f-join"], ["wish", "Yopiq tilak", "f-wish"], ["res", "Natija", "f-result"], ["ftree", "Archada o'zi", "f-tree"], ["share", "Ulashish", "f-share"]] },
+    { key: "prem", y: 1590, title: "3-yo'l\nPremium", start: 8, nodes: [
+      ["pst", "Premium fason", "p-style-prem"], ["pay", "To'lov", "p-pay"], ["bank", "Bank ilovasi", "dash", "🏦"], ["adm", "Admin: ✅ / ❌", "tgm", "🧾"], ["open", "Fason ochildi", "p-style-open"]] },
+    { key: "back", y: 2170, title: "4-yo'l\nQaytish", nodes: [
+      ["msg", "Bot xabarlari", "tgm", "💬"], ["home2", "Bosh sahifa (qaytgan)", "o-home-return"], ["tree2", "Mening archam", "o-tree"], ["sp", "", "none"], ["ny", "31-dekabr: tilaklar ochildi", "o-tree-ny"], ["wl", "Tilaklar ro'yxati", "o-wishes"]] }
+  ];
+  const nodes = {};
+  for (const L of lanes) {
+    const t = h("div", "goto"); t.style.background = C[L.key]; Object.assign(t.style, { left: "110px", top: (L.y + 140) + "px", whiteSpace: "pre-line", borderRadius: "18px", fontSize: "22px", lineHeight: "1.25", padding: "14px 20px" }); t.textContent = L.title; pg.append(t);
+    L.nodes.forEach(([id, label, kind, ico], i) => { if (kind === "none") return;
+      const x = MX + ((L.start || 0) + i) * MS, d = h("div", "mini"); d.dataset.id = L.key + ":" + id; Object.assign(d.style, { left: x + "px", top: L.y + "px" });
+      let mt;
+      if (kind === "icon" || kind === "tgm" || kind === "pl" || kind === "dash") mt = `<div class="mt box icon ${kind}"><div><i>${ico}</i>${esc(label)}${kind === "pl" ? "<br><span style='color:#8A8A8A;font-size:13px'>REJADA</span>" : ""}</div></div>`;
+      else mt = `<div class="mt box"><img src="${SHOT(kind)}"></div>`;
+      d.innerHTML = `<div class="ml">${esc(label)}</div>${mt}`; pg.append(d); nodes[L.key + ":" + id] = d; });
+  }
+  const svg = svgLayer(pg);
+  const seq = (k, ids, style) => ids.slice(1).forEach((id, i) => wire(pg, svg, { from: k + ":" + ids[i], to: k + ":" + id, style: (style && style[i]) || "", toY: 131 }));
+  seq("owner", ["src", "bot", "lang", "cnt", "home", "name", "style", "qs", "done", "tree", "story"], ["ext", "plan", "plan", "plan"]);
+  wire(pg, svg, { from: "owner:bot", to: "owner:home", toY: 60, bend: -190, label: "hozir" });
+  seq("friend", ["ig", "quiz", "join", "wish", "res", "ftree", "share"]);
+  seq("prem", ["pst", "pay", "bank", "adm", "open"], ["", "ext", "ext", "ext"]);
+  seq("back", ["msg", "home2", "tree2"]); wire(pg, svg, { from: "back:ny", to: "back:wl", toY: 131 });
+  wire(pg, svg, { from: "owner:story", to: "friend:ig", fromSide: "bottom", toSide: "top", label: "do'stlar istoriyani ko'radi", style: "ext" });
+  wire(pg, svg, { from: "friend:res", to: "owner:bot", fromSide: "top", toSide: "bottom", label: "«Sen ham yarat!» → Telegram", style: "ext", lt: 0.35 });
+  wire(pg, svg, { from: "owner:style", to: "prem:pst", fromSide: "bottom", toSide: "top", label: "premium", style: "ext" });
+  wire(pg, svg, { from: "prem:open", to: "owner:qs", fromSide: "top", toSide: "bottom", label: "12 ta savolga", style: "ext" });
+  wire(pg, svg, { from: "back:msg", to: "back:tree2", fromSide: "bottom", toSide: "bottom", label: "tugma to'g'ridan-to'g'ri archaga", style: "ext" });
+
+  // O'ng ustun: qanday o'qiladi + raqamlar
+  const lg = h("div", "panel"); Object.assign(lg.style, { left: "3300px", top: "360px", width: "1220px" });
+  lg.innerHTML = `<h3>Qanday o'qiladi</h3><div class="lg">
+   <div style="display:flex;align-items:center;gap:10px"><b style="display:inline-grid;place-items:center;min-width:34px;height:28px;border-radius:8px;background:#1E1E1E;color:#fff;font-size:15px">05</b><span style="font-weight:600">Ekran</span></div><div>Haqiqiy ekran (jonli versiya, soxta ismlar) va uning raqami</div>
+   <div><span style="display:inline-block;width:120px;height:36px;border:2.5px solid #0D99FF;background:rgba(13,153,255,.14);border-radius:10px"></span></div><div>Bosiladigan tugma — strelka shu yerdan chiqadi</div>
+   <svg width="160" height="30"><circle cx="8" cy="15" r="6" fill="#0D99FF" stroke="#fff" stroke-width="2.5"/><path d="M8,15 H148" stroke="#0D99FF" stroke-width="3"/><path d="M146,9 L158,15 L146,21 Z" fill="#0D99FF"/></svg><div>Tugma bosilganda ochiladigan keyingi ekran (ustida tugma nomi)</div>
+   <svg width="160" height="30"><path d="M8,15 H148" stroke="#0D99FF" stroke-width="3" stroke-dasharray="9 7"/><path d="M146,9 L158,15 L146,21 Z" fill="#0D99FF"/></svg><div>O'zi o'tadi yoki tashqi ilova ochiladi (Telegram, Instagram, bank)</div>
+   <svg width="160" height="30"><path d="M8,15 H148" stroke="#9CA3AF" stroke-width="3" stroke-dasharray="10 8"/><path d="M146,9 L158,15 L146,21 Z" fill="#9CA3AF"/></svg><div>Rejada (hali yo'q)</div>
+   <div class="metric" style="margin:0">📊 raqam</div><div>Haqiqiy raqam — manbasi va sanasi bilan</div>
+   <div class="risk" style="margin:0"><b>⚠</b> to'siq</div><div>Odam to'xtab qolishi yoki chiqib ketishi mumkin bo'lgan joy</div>
+   <div class="gap" style="margin:0">❔ o'lchov</div><div>Hozir o'lchanmaydigan joy</div>
+   <div><span class="goto" style="position:static;background:#7C3AED;font-size:15px;padding:8px 14px">↪ sahifa</span></div><div>Boshqa sahifadagi yo'lga o'tish</div>
+  </div><div style="margin-top:22px;font-size:18px;color:#555;line-height:1.5"><b>Sahifalar:</b> 2 — archa egasi: yaratish · 3 — archa tayyor bo'lgandan keyin · 4 — qaytib kelish · 5 — do'st · 6 — premium to'lov · 7 — to'siqlar va takliflar</div>`;
+  pg.append(lg);
+  const nm = h("div", "panel"); Object.assign(nm.style, { left: "3300px", top: "1230px", width: "1220px" });
+  const B = [["0 do'st", 41.6, "8 322"], ["1–4 do'st", 37.0, "7 402"], ["5–14 do'st", 19.5, "3 909"], ["15+ do'st", 1.9, "394"]];
+  const S2 = [["Boshqa brauzer", 62.4, "31 947"], ["Instagram", 37.3, "19 109"], ["Telegram", 0.3, "144"]];
+  const bars = (arr, max) => arr.map(([l, v, n]) => `<div class="bar"><div class="lab">${l}</div><div class="tr"><div class="fill" style="width:${v / max * 640}px"></div><div class="val" style="left:${v / max * 640 + 12}px">${String(v).replace(".", ",")}% · ${n}</div></div></div>`).join("");
+  nm.innerHTML = `<h3>Asosiy raqamlar</h3>
+   <div class="kpis"><div class="kpi"><b>58 818</b><span>archa yaratilgan</span><small>5-dekabr, jonli server</small></div><div class="kpi"><b>2,67</b><span>o'rtacha do'st bitta archaga</span><small>3-dekabr 21:35 zaxirasi</small></div>
+   <div class="kpi"><b>53 454</b><span>do'st osilgan (20 027 archada)</span><small>3-dekabr 21:35 zaxirasi</small></div><div class="kpi"><b>59%</b><span>do'st yopiq tilak yozgan</span><small>3-dekabr 21:35 zaxirasi</small></div></div>
+   <div class="chart"><h4>Archaga nechta do'st osilgan</h4><div class="note">20 027 archa, 3-dekabr 21:35 zaxirasi · ulush va soni</div>${bars(B, 62.4)}
+   <div class="risk" style="font-size:16px;margin-top:12px"><b>⚠ Eng katta to'kilish:</b> archalarning 41,6% i yaratilgan, lekin unga hech kim osilmagan. Ulashish qadami — asosiy to'siq.</div></div>
+   <div class="chart" style="margin-top:26px"><h4>Do'stlar havolani qayerda ochgan</h4><div class="note">manbasi yozilgan 51 201 do'st</div>${bars(S2, 62.4)}</div>
+   <ul class="facts"><li>Bot ochganlarning ~82% archa yaratgan (3-dekabr 17:10: 13 834 → 11 301)</li><li>Birinchi do'st archa yaratilgandan ~7 daqiqada keladi (mediana)</li><li>Ulashish havolasi orqali kelganlar: 888 kishi (1,7%)</li><li>Premium archalar: 331 ta (0,56%) · 12/12 topganlar: 6,8%</li><li>Do'stlarning faqat 2,3% i Telegram'ga ulangan — qolganlariga qayta yozib bo'lmaydi</li></ul>
+   <div class="unk">❔ <b>Hozir o'lchanmaydi:</b> har bir ekranda nechta odam chiqib ketishi (Ism → Fason → 12 savol), istoriya qo'yilgan-qo'yilmagani, brauzerdagi do'stlardan nechtasi o'z archasini yaratgani.</div>`;
+  pg.append(nm);
+}
+
+// ---------- 6-sahifa: to'siqlar va takliflar ----------
+function page6() {
+  const pg = h("div", "page"); root.append(pg);
+  header(pg, "", "To'siqlar va takliflar", "Muhimlik tartibida: avval mijozlar eng ko'p to'kilayotgan joylar. Har birida dalil (raqam) va nima qilish mumkinligi. Hech biri hali o'zgartirilmagan — faqat taklif.", 7);
+  const I = [
+    { imp: "Yuqori", c: "", t: "Ulashish: archalarning 41,6% iga hech kim osilmagan", w: "Archangiz tayyor · Mening archam · Istoriya", th: ["o-done", "o-story"],
+      ev: "8 322 / 20 027 archada 0 do'st; yana 37% ida atigi 1–4 do'st. «Archangiz tayyor» ekranida istoriya tugmasi yo'q, istoriya 3 ta qo'lda qadam.",
+      fx: ["«Archangiz tayyor» da birinchi va eng katta tugma: «📤 Instagramga istoriya qo'yish»", "Telegram / WhatsApp'ga bir bosishda yuborish tugmasi", "15–30 daqiqada do'st kelmasa, botdan bitta eslatma"] },
+    { imp: "Yuqori", c: "", t: "12 ta savol: eng uzun qadam, javoblar saqlanmaydi", w: "12 ta savol", th: ["o-qs"],
+      ev: "Kamida 24 marta bosish. Mini App yopilsa, hamma javob yo'qoladi. Bu qadamdagi to'kilish o'lchanmaydi.", none: true,
+      fx: ["Javoblarni telefonda saqlab borish — qayta ochsa, davom etadi", "Tayyor savollarda to'g'ri javobni bir bosishda belgilash, «Keyingi» ni o'zi o'tkazish", "Savollar sonini qisqartirishni sinab ko'rish (masalan, 8 ta)"] },
+    { imp: "Yuqori", c: "", t: "Do'st → o'z archasi: yo'l uzun va o'lchanmaydi", w: "Natija · Archada o'zi → Telegram", th: ["f-result", "f-tree"],
+      ev: "Brauzer → Telegram → «Boshlash» → bosh sahifa → «Archa yaratish»: kamida 4 qadam. Do'stlarning 97,7% i Telegram'ga ulanmagan.",
+      fx: ["Havolaga manba qo'shish (?start=yarat_<archa>) — kim qaysi archadan kelib yaratganini sanash", "Botda /start dan keyin darhol «Ism» ekrani (bosh sahifasiz)", "Telegram'ga o'tish sababini aniq yozish: «Archangiz 1 daqiqada tayyor»"] },
+    { imp: "O'rta", c: "mid", t: "Natija ekranida 5 ta tugma", w: "Natija", th: ["f-result"],
+      ev: "Asosiy maqsad (o'z archasini yaratish) boshqa 4 ta tugma bilan teng turibdi.", none: true,
+      fx: ["Bitta katta tugma: «🎄 Sen ham o'z archangni yarat!»", "Qolganlari kichik matnli havola bo'lib pastda"] },
+    { imp: "O'rta", c: "mid", t: "Bot → bosh sahifa: ortiqcha qadam", w: "Bot /start · Bosh sahifa", th: ["o-home"],
+      ev: "Bot xabari loyihani allaqachon tushuntiradi, bosh sahifa yana tushuntirib, yana bitta bosishni so'raydi.", none: true,
+      fx: ["«🎄 Archamni yaratish» darhol «Ism» ekranini ochsin (/?yarat=1)", "Rejadagi til va «N kishi» ekranlari faqat birinchi kirishda"] },
+    { imp: "O'rta", c: "mid", t: "Egasini qaytarish uchun xabar yo'q", w: "Bot xabarlari", th: ["o-tree-ny"],
+      ev: "Yangi do'st osilganda va 31-dekabr kechasi egasiga xabar yuborilmaydi. 59% do'st tilak yozgan — bu kuchli qaytish sababi.",
+      fx: ["1-, 5-, 15-do'stda qisqa xabar: «Akam archangizga osildi · 9/12»", "31-dekabr 00:00 da «N ta tilak ochildi» xabari (sekin tezlikda, hammaga bir marta)"] },
+    { imp: "O'rta", c: "mid", t: "Premium to'lov qo'lda", w: "To'lov · Bank ilovasi", th: ["p-pay"],
+      ev: "Premium archalar 0,56%. To'lash uchun ilovadan chiqish, o'tkazma, chek skrinshoti va qaytib yuklash kerak.",
+      fx: ["To'lov sahifasida 1 qatorli ko'rsatma: «Click/Payme → O'tkazma → raqamni qo'ying»", "To'lov qadamlarini qisqartiradigan yo'llarni o'rganish"] },
+    { imp: "Asosiy", c: "low", t: "Ekranlar bo'yicha o'lchov yo'q", w: "Hamma ekranlar", th: [],
+      ev: "Hozir faqat archa, do'st va tilak soni bor. Har ekranda nechta odam chiqib ketgani noma'lum.", none: true,
+      fx: ["Har ekran ochilganini va asosiy tugmalar bosilganini serverga yozish (faqat raqamlar, ismsiz)", "Keyingi xaritada har strelka ustida haqiqiy foiz bo'ladi"] },
+    { imp: "Rejada", c: "low", t: "Til tanlash va «N kishi» ekrani", w: "Bot /start → Bosh sahifa", th: [],
+      ev: "Rus tilida so'zlashuvchilar uchun. Alohida sessiyada tayyorlanmoqda, hali chiqarilmagan.", none: true,
+      fx: ["Faqat birinchi kirishda ko'rsatish, til eslab qolinsin", "Chiqargandan keyin «bot → archa yaratildi» foizini oldingi bilan solishtirish"] }
+  ];
+  I.forEach((x, i) => {
+    const d = h("div", "issue"); d.style.left = (80 + (i % 3) * 1480) + "px"; d.style.top = (330 + Math.floor(i / 3) * 790) + "px";
+    d.innerHTML = `<div class="ih"><div class="no ${x.c}">${i + 1}</div><div><h3>${esc(x.t)}</h3><div class="where">📍 ${esc(x.w)}</div></div><span class="imp ${x.c}">${esc(x.imp)}</span></div>
+      <div class="body"><div><div class="k">Dalil</div><div class="ev${x.none ? " none" : ""}">${esc(x.ev)}</div>${x.th.length ? `<div class="thumbs">${x.th.map(t => `<img src="${SHOT(t)}">`).join("")}</div>` : ""}</div>
+      <div><div class="k">Taklif</div><ul>${x.fx.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></div>`;
+    pg.append(d);
+  });
+  const f = h("div", "foot"); f.innerHTML = "Raqamlar manbasi: jonli server /api/stats va /api/top (5-dekabr); kompyuterdagi zaxira (3-dekabr 21:35, 20 027 archa, 53 454 do'st — faqat umumiy sonlar); bot foydalanuvchilari va reklama — 3-dekabr eslatmalari. Ekranlar jonli versiya kodidan, kompyuterda soxta ma'lumot bilan olingan."; pg.append(f);
+}
+
+// ---------- Hammasini yig'ish ----------
+page1();
+PAGES.forEach((P, i) => {
+  const pg = h("div", "page"); root.append(pg);
+  header(pg, P.kick, P.title, P.sub, i + 2, P.lane);
+  (P.sections || []).forEach(s => renderSection(pg, s));
+  P.nodes.forEach(n => renderNode(pg, n));
+  P._pg = pg;
+});
+page6();
+Promise.all([document.fonts.ready, ...[...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))]).then(() => {
+  PAGES.forEach(P => { P.nodes.filter(n => n.below).forEach(n => { const pg = P._pg, a = pg.querySelector(`[data-id="${n.below}"]`), g = pg.querySelector(`[data-id="${n.id}"]`); if (n.x == null) g.style.left = a.offsetLeft + "px"; g.style.top = (a.offsetTop + a.offsetHeight + (n.gap != null ? n.gap : 110)) + "px"; });
+    const svg = svgLayer(P._pg); P.edges.forEach(e => wire(P._pg, svg, e)); });
+  initViewer();
+  window.__ready = true;
+});
+
+// ---------- Ko'ruvchi ----------
+function initViewer() {
+  const vp = document.getElementById("vp"), stage = document.getElementById("stage"), tabs = document.getElementById("tabs");
+  const pages = [...document.querySelectorAll(".page")], PW = 4600, PH = 2800, PAD = 28;
+  const names = ["Umumiy xarita", "Egasi: yaratish", "Archa tayyor bo'lgach", "Qaytib kelish", "Do'st", "Premium to'lov", "To'siqlar"];
+  let cur = 0, z = 1;
+  tabs.innerHTML = names.map((n, i) => `<button type="button" data-i="${i}"><b>${i + 1}</b><span>${n}</span></button>`).join("");
+  const fitZ = () => Math.max(0.05, Math.min((vp.clientWidth - PAD * 2) / PW, (vp.clientHeight - PAD * 2) / PH));
+  const setZ = (nz, cx, cy) => {
+    nz = Math.min(4, Math.max(fitZ() * 0.6, nz));
+    if (cx == null) { cx = vp.clientWidth / 2; cy = vp.clientHeight / 2; }
+    const px = (vp.scrollLeft + cx) / z, py = (vp.scrollTop + cy) / z;
+    z = nz; stage.style.zoom = z;
+    vp.scrollLeft = px * z - cx; vp.scrollTop = py * z - cy;
+    document.getElementById("zVal").textContent = Math.round(z * 100) + "%";
+  };
+  const fit = () => { setZ(fitZ()); vp.scrollLeft = 0; vp.scrollTop = 0; };
+  const show = (i, push) => {
+    cur = (i + pages.length) % pages.length;
+    pages.forEach((p, k) => p.style.display = k === cur ? "" : "none");
+    tabs.querySelectorAll("button").forEach((b, k) => { if (k === cur) { b.setAttribute("aria-current", "page"); b.scrollIntoView({ block: "nearest", inline: "nearest" }); } else b.removeAttribute("aria-current"); });
+    if (push !== false) { try { history.replaceState(null, "", "#sahifa-" + (cur + 1)); } catch (_) { location.hash = "sahifa-" + (cur + 1); } }
+    fit();
+  };
+  const fromHash = () => { const m = /^#sahifa-(\d)$/.exec(location.hash); return m ? Math.min(pages.length, Math.max(1, +m[1])) - 1 : 0; };
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+  document.getElementById("zIn").onclick = () => setZ(z * 1.4);
+  document.getElementById("zOut").onclick = () => setZ(z / 1.4);
+  document.getElementById("zVal").onclick = () => setZ(1);
+  document.getElementById("zFit").onclick = fit;
+  addEventListener("hashchange", () => show(fromHash(), false));
+  addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input,textarea")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { show(cur + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { show(cur - 1); e.preventDefault(); }
+    else if (e.key === "+" || e.key === "=") setZ(z * 1.25); else if (e.key === "-") setZ(z / 1.25); else if (e.key === "0") fit(); });
+  const tip = document.getElementById("tip"); let tipT = setTimeout(() => tip.classList.add("off"), 9000);
+  const hideTip = () => { clearTimeout(tipT); tip.classList.add("off"); };
+  // G'ildirak: Ctrl/⌘ yoki trackpad chimdish — kattalashtirish; oddiy — surish
+  vp.addEventListener("wheel", e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); hideTip();
+    const r = vp.getBoundingClientRect(); setZ(z * Math.exp(-e.deltaY * 0.0022), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  vp.addEventListener("dblclick", e => { const r = vp.getBoundingClientRect(); hideTip(); setZ(z < 0.9 ? Math.min(1.5, z * 2.5) : z * 1.8, e.clientX - r.left, e.clientY - r.top); });
+  // Sichqoncha/barmoq: bitta — surish, ikkita — chimdib kattalashtirish
+  const pts = new Map(); let pinch = null;
+  vp.addEventListener("pointerdown", e => { vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); vp.classList.add("drag"); hideTip();
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z }; } });
+  vp.addEventListener("pointermove", e => { const p = pts.get(e.pointerId); if (!p) return; const r = vp.getBoundingClientRect();
+    if (pts.size === 2 && pinch) { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const [a, b] = [...pts.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y); setZ(pinch.z * d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); return; }
+    vp.scrollLeft -= e.clientX - p.x; vp.scrollTop -= e.clientY - p.y; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) vp.classList.remove("drag"); };
+  vp.addEventListener("pointerup", up); vp.addEventListener("pointercancel", up);
+  const bar = document.querySelector(".bar"), place = () => { vp.style.top = bar.offsetHeight + "px"; }; place();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { place(); if (z < fitZ()) fit(); }, 150); });
+  document.getElementById("load").remove();
+  show(fromHash(), false);
+}
+</script>
+</body>
+</html>
